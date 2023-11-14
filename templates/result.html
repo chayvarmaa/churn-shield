@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChurnShield — Result</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="/" class="nav-brand">
+                <span class="brand-dot"></span>
+                ChurnShield
+            </a>
+            <div class="nav-links">
+                <a href="/">← New Prediction</a>
+                <a href="/docs" target="_blank">API Docs</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- RESULT HERO -->
+        <div class="result-hero risk-{{ result.churn_risk | lower }}">
+            <div class="result-left">
+                <div class="risk-badge risk-{{ result.churn_risk | lower }}">
+                    {{ result.churn_risk }} RISK
+                </div>
+                <div class="result-prediction">{{ result.prediction }}</div>
+                <div class="result-confidence">{{ result.confidence }} confidence</div>
+            </div>
+            <div class="result-right">
+                <div class="prob-circle">
+                    <svg viewBox="0 0 120 120" width="160" height="160">
+                        <circle cx="60" cy="60" r="50" fill="none" stroke="#1a1a1a" stroke-width="10"/>
+                        <circle cx="60" cy="60" r="50" fill="none"
+                                stroke="{{ '#ff3333' if result.churn_risk in ['CRITICAL','HIGH'] else '#ffaa00' if result.churn_risk == 'MEDIUM' else '#00cc66' }}"
+                                stroke-width="10"
+                                stroke-dasharray="{{ (result.churn_probability * 314)|int }} 314"
+                                stroke-dashoffset="78.5"
+                                stroke-linecap="round"
+                                transform="rotate(-90 60 60)"/>
+                        <text x="60" y="55" text-anchor="middle" font-family="JetBrains Mono" font-size="20" font-weight="600"
+                              fill="white">{{ "%.0f"|format(result.churn_probability * 100) }}%</text>
+                        <text x="60" y="72" text-anchor="middle" font-family="Inter" font-size="9"
+                              fill="#666">CHURN PROB</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOP REASONS -->
+        <div class="section">
+            <h2>Top Reasons</h2>
+            <div class="reasons-grid">
+                {% for reason in result.top_reasons %}
+                <div class="reason-card">
+                    <div class="reason-rank">#{{ reason.rank }}</div>
+                    <div class="reason-body">
+                        <div class="reason-feature">{{ reason.feature }}</div>
+                        <div class="reason-value">{{ reason.value }}</div>
+                        <div class="reason-insight">{{ reason.insight }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- RECOMMENDATION -->
+        <div class="recommendation-box">
+            <div class="rec-icon">💡</div>
+            <div class="rec-text">
+                <div class="rec-label">Recommended Action</div>
+                <div class="rec-content">{{ result.recommendation }}</div>
+            </div>
+        </div>
+
+        <!-- MODEL INFO -->
+        <div class="section">
+            <h2>Model Details</h2>
+            <div class="model-meta">
+                <div class="meta-item">
+                    <div class="meta-val mono">{{ result.model_info.accuracy }}</div>
+                    <div class="meta-lbl">Accuracy</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-val mono">{{ result.model_info.roc_auc }}</div>
+                    <div class="meta-lbl">ROC-AUC</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-val mono">{{ result.model_info.trained_on }}</div>
+                    <div class="meta-lbl">Training Samples</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-val mono">200</div>
+                    <div class="meta-lbl">Decision Trees</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="back-row">
+            <a href="/" class="btn-back">← Run Another Prediction</a>
+        </div>
+
+    </div>
+</body>
+</html>

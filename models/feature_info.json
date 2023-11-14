@@ -1,0 +1,112 @@
+{
+  "num_features": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "SeniorCitizen"
+  ],
+  "cat_features": [
+    "gender",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "feature_importances": [
+    {
+      "feature": "tenure",
+      "importance": 0.120031
+    },
+    {
+      "feature": "Contract_Month-to-month",
+      "importance": 0.11562
+    },
+    {
+      "feature": "TotalCharges",
+      "importance": 0.102251
+    },
+    {
+      "feature": "MonthlyCharges",
+      "importance": 0.072931
+    },
+    {
+      "feature": "OnlineSecurity_No",
+      "importance": 0.062539
+    },
+    {
+      "feature": "Contract_Two year",
+      "importance": 0.062489
+    },
+    {
+      "feature": "TechSupport_No",
+      "importance": 0.051674
+    },
+    {
+      "feature": "InternetService_Fiber optic",
+      "importance": 0.048742
+    },
+    {
+      "feature": "PaymentMethod_Electronic check",
+      "importance": 0.037668
+    },
+    {
+      "feature": "Contract_One year",
+      "importance": 0.019461
+    },
+    {
+      "feature": "OnlineBackup_No",
+      "importance": 0.01854
+    },
+    {
+      "feature": "InternetService_DSL",
+      "importance": 0.016618
+    },
+    {
+      "feature": "OnlineSecurity_Yes",
+      "importance": 0.015285
+    },
+    {
+      "feature": "PaperlessBilling_No",
+      "importance": 0.012542
+    },
+    {
+      "feature": "DeviceProtection_No",
+      "importance": 0.012421
+    },
+    {
+      "feature": "TechSupport_Yes",
+      "importance": 0.012134
+    },
+    {
+      "feature": "PaperlessBilling_Yes",
+      "importance": 0.011562
+    },
+    {
+      "feature": "gender_Female",
+      "importance": 0.010112
+    },
+    {
+      "feature": "OnlineBackup_Yes",
+      "importance": 0.009826
+    },
+    {
+      "feature": "Dependents_Yes",
+      "importance": 0.009486
+    }
+  ],
+  "accuracy": 0.7672,
+  "roc_auc": 0.8391,
+  "train_size": 5634,
+  "test_size": 1409,
+  "churn_rate": 0.2654
+}

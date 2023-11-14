@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChurnShield</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="/" class="nav-brand">
+                <span class="brand-dot"></span>
+                ChurnShield
+            </a>
+            <div class="nav-links">
+                <a href="/docs" target="_blank">API Docs</a>
+                <a href="/api/model-info" target="_blank">Model Info</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="hero">
+            <div class="hero-left">
+                <div class="hero-badge">Random Forest · 200 Trees · ROC-AUC {{ "%.3f"|format(model_info.roc_auc) }}</div>
+                <h1>Predict Customer<br><span class="red">Churn Risk</span></h1>
+                <p>Enter a customer profile to get churn probability, risk level, and the top reasons driving the prediction.</p>
+                <div class="hero-stats">
+                    <div class="hstat">
+                        <div class="hstat-num">{{ "%.1f"|format(model_info.accuracy * 100) }}%</div>
+                        <div class="hstat-lbl">Accuracy</div>
+                    </div>
+                    <div class="hstat">
+                        <div class="hstat-num">{{ model_info.train_size }}</div>
+                        <div class="hstat-lbl">Training Samples</div>
+                    </div>
+                    <div class="hstat">
+                        <div class="hstat-num">{{ "%.1f"|format(model_info.churn_rate * 100) }}%</div>
+                        <div class="hstat-lbl">Dataset Churn Rate</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="model-card">
+                    <div class="model-card-title">Top Predictors</div>
+                    {% for f in model_info.feature_importances[:6] %}
+                    <div class="feat-row">
+                        <span class="feat-name">{{ f.feature.replace('_', ' ') }}</span>
+                        <div class="feat-bar-wrap">
+                            <div class="feat-bar" style="width: {{ (f.importance * 700)|int }}px"></div>
+                        </div>
+                        <span class="feat-val">{{ "%.1f"|format(f.importance * 100) }}%</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <div class="form-header">
+                <h2>Customer Profile</h2>
+                <p>Fill in the customer details below</p>
+            </div>
+
+            <form method="POST" action="/predict">
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Tenure (months)</label>
+                        <input type="number" name="tenure" min="0" max="72" value="3" required>
+                        <span class="hint">How long they've been a customer</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Monthly Charges ($)</label>
+                        <input type="number" name="monthly_charges" step="0.01" value="89.50" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Total Charges ($)</label>
+                        <input type="number" name="total_charges" step="0.01" value="268.50" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contract Type</label>
+                        <select name="contract">
+                            <option value="Month-to-month">Month-to-month</option>
+                            <option value="One year">One year</option>
+                            <option value="Two year">Two year</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Internet Service</label>
+                        <select name="internet_service">
+                            <option value="Fiber optic">Fiber optic</option>
+                            <option value="DSL">DSL</option>
+                            <option value="No">No internet</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select name="payment_method">
+                            <option value="Electronic check">Electronic check</option>
+                            <option value="Mailed check">Mailed check</option>
+                            <option value="Bank transfer (automatic)">Bank transfer (auto)</option>
+                            <option value="Credit card (automatic)">Credit card (auto)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tech Support</label>
+                        <select name="tech_support">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Online Security</label>
+                        <select name="online_security">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Online Backup</label>
+                        <select name="online_backup">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Device Protection</label>
+                        <select name="device_protection">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Streaming TV</label>
+                        <select name="streaming_tv">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Streaming Movies</label>
+                        <select name="streaming_movies">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Service</label>
+                        <select name="phone_service">
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Multiple Lines</label>
+                        <select name="multiple_lines">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No phone service">No phone service</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Paperless Billing</label>
+                        <select name="paperless_billing">
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Senior Citizen</label>
+                        <select name="senior_citizen">
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Partner</label>
+                        <select name="partner">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Dependents</label>
+                        <select name="dependents">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-footer">
+                    <button type="submit" class="btn-predict">
+                        Run Prediction
+                        <span class="btn-arrow">→</span>
+                    </button>
+                    <span class="form-note">Model trained on 5,634 customers · 19 features</span>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</body>
+</html>
